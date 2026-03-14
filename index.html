@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>Shivaji University Advance Form</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
+        .input-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .full-width { grid-column: span 2; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.9em; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        
+        /* Button Styling */
+        .button-group { display: flex; gap: 15px; margin-top: 20px; }
+        .btn-print { background: #27ae60; color: white; border: none; padding: 15px; border-radius: 4px; cursor: pointer; font-size: 18px; flex: 3; font-weight: bold; }
+        .btn-reset { background: #e74c3c; color: white; border: none; padding: 15px; border-radius: 4px; cursor: pointer; font-size: 18px; flex: 1; font-weight: bold; }
+        .btn-print:hover { background: #219150; }
+        .btn-reset:hover { background: #c0392b; }
+        
+        /* Print Styling */
+        #print-area { display: none; width: 210mm; min-height: 297mm; padding: 20mm; margin: auto; background: white; color: black; line-height: 1.8; position: relative; font-size: 16px;}
+        @media print {
+            body * { visibility: hidden; }
+            #print-area, #print-area * { visibility: visible; }
+            #print-area { display: block; position: absolute; left: 0; top: 0; }
+            .input-container { display: none; }
+        }
+        .box-table { border: 1px solid black; float: right; width: 220px; text-align: center; }
+        .box-table td { border: 1px solid black; padding: 5px; height: 30px; }
+        .subject { text-align: center; font-weight: bold; text-decoration: underline; margin: 30px 0; font-size: 18px; }
+        .bank-details { width: 100%; border-collapse: collapse; margin-top: 30px; }
+        .bank-details td { border: 1px solid black; padding: 8px; text-align: center; }
+        
+        /* Layout fix for Name and Dept */
+        .signature-section { margin-top: 60px; width: 100%; display: flex; justify-content: space-between; align-items: flex-start; }
+        .applicant-info { text-align: center; min-width: 250px; }
+    </style>
+</head>
+<body>
+
+<div class="input-container">
+    <h2 style="text-align: center; color: #2c3e50;">अग्रीम (Advance) मागणी अर्ज</h2>
+    <div class="form-grid">
+        <div class="full-width">
+            <label>कामाचे नाव (Reason/Work Name):</label>
+            <input type="text" id="in_reason" placeholder="उदा. कार्यालयीन कामासाठी साहित्य खरेदी">
+        </div>
+        <div>
+            <label>अग्रीम रक्कम (Advance Amount):</label>
+            <input type="number" id="in_amt" oninput="updateAll()">
+        </div>
+        <div>
+            <label>प्रलंबित अग्रिम रक्कम (Pending Advance):</label>
+            <input type="number" id="in_pending" value="0" oninput="updateAll()">
+        </div>
+        <div class="full-width">
+            <label>रक्कम अक्षरी (Marathi Words):</label>
+            <input type="text" id="in_amt_wrd" readonly style="background: #eee;">
+        </div>
+        <div class="full-width">
+            <label>विभाग (Department):</label>
+            <select id="in_dept" onchange="updateAll()">
+                <option value="">-- निवडा --</option>
+                <option value="Department of Agrochemicals And Pest Management">Department of Agrochemicals And Pest Management</option>
+                <option value="Department of Bio-Chemistry">Department of Bio-Chemistry</option>
+                <option value="Department of Biotechnology">Department of Biotechnology</option>
+                <option value="Department of Botany">Department of Botany</option>
+                <option value="Department of Chemistry">Department of Chemistry</option>
+                <option value="Department of Industrial Chemistry">Department of Industrial Chemistry</option>
+                <option value="Department of Commerce and Management">Department of Commerce and Management</option>
+                <option value="Department of Commerce and Management - M.B.A.">Department of Commerce and Management - M.B.A.</option>
+                <option value="Department of Computer Science">Department of Computer Science</option>
+                <option value="Department of Economics:Autonomous">Department of Economics:Autonomous</option>
+                <option value="Department of Education">Department of Education</option>
+                <option value="Department of Electronics">Department of Electronics</option>
+                <option value="Department of English">Department of English</option>
+                <option value="Department of Environment Science">Department of Environment Science</option>
+                <option value="Department of Food Science & Technology">Department of Food Science & Technology</option>
+                <option value="Department of Foreign Languages">Department of Foreign Languages</option>
+                <option value="Department of Geography">Department of Geography</option>
+                <option value="Department of Hindi">Department of Hindi</option>
+                <option value="Department of History">Department of History</option>
+                <option value="Department of Journalism & Communication">Department of Journalism & Communication</option>
+                <option value="Department of Law">Department of Law</option>
+                <option value="Department of Library & Information Science">Department of Library & Information Science</option>
+                <option value="Department of Lifelong Learning and Extension">Department of Lifelong Learning and Extension</option>
+                <option value="Department of Marathi">Department of Marathi</option>
+                <option value="Department of Mathematics">Department of Mathematics</option>
+                <option value="Department of Mass Communication">Department of Mass Communication</option>
+                <option value="Department of Microbiology">Department of Microbiology</option>
+                <option value="Department of Music and Dramatics">Department of Music and Dramatics</option>
+                <option value="Department of Physics">Department of Physics</option>
+                <option value="Department of Political Science">Department of Political Science</option>
+                <option value="Department of Psychology">Department of Psychology</option>
+                <option value="Department of Sociology">Department of Sociology</option>
+                <option value="Department of Sports">Department of Sports</option>
+                <option value="Department of Statistics">Department of Statistics</option>
+                <option value="Department of Technology">Department of Technology</option>
+                <option value="Department of Zoology">Department of Zoology</option>
+                <option value="School of Nanoscience and Technology">School of Nanoscience and Technology</option>
+                <option value="Yashwantrao Chavan School of Rural Development">Yashwantrao Chavan School of Rural Development</option>
+                <option value="UGC CENTER FOR COACHING FOR COMPETITIVE EXAMINATIONS">UGC CENTER FOR COACHING FOR COMPETITIVE EXAMINATIONS</option>
+            </select>
+        </div>
+        <div>
+            <label>अर्जदाराचे नाव (Applicant Name):</label>
+            <input type="text" id="in_name" oninput="updateAll()">
+        </div>
+        <div><label>बँकेचे नाव:</label><input type="text" id="in_bank" oninput="updateAll()"></div>
+        <div><label>IFSC कोड:</label><input type="text" id="in_ifsc" oninput="updateAll()"></div>
+        <div><label>खाते क्रमांक:</label><input type="text" id="in_acc" oninput="updateAll()"></div>
+        <div class="full-width"><label>अटी (Point 3):</label><input type="text" id="in_con" value="निरंक" oninput="updateAll()"></div>
+    </div>
+    
+    <div class="button-group">
+        <button type="button" class="btn-print" onclick="window.print()">Submit & Print Form</button>
+        <button type="button" class="btn-reset" onclick="resetForm()">Reset Form</button>
+    </div>
+</div>
+
+<div id="print-area">
+    <div style="text-align: center; font-size: 22px; font-weight: bold;">शिवाजी विद्यापीठ, कोल्हापूर</div>
+    <div style="width: 100%; margin-top: 10px;">
+        <div style="float: left;">प्रति,<br><b>मा. कुलगुरू / प्र-कुलगुरू,<br>कुलसचिव / परीक्षा नियंत्रक / वित्त व लेखा अधिकारी,<br>संचालक / अधिविभाग प्रमुख</b></div>
+        <table class="box-table">
+            <tr><td>No</td><td>Date</td></tr>
+            <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+            <tr><td>चेक नंबर</td><td>चेक दिनांक</td></tr>
+            <tr><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </table>
+    </div>
+    <div style="clear: both;"></div>
+
+    <div class="subject">विषय : अग्रीम (अॅडव्हान्स) मिळण्याबाबत</div>
+
+    <p>महोदय,<br>मला कार्यालयीन कामास्तव कामाचे नाव <b><span id="out_reason">........</span></b> करिता अग्रीम रु. <b><span id="out_amt">........</span>/-</b> (In Words Rs. <b><span id="out_amt_wrd">........</span></b>) देण्यास कृपया मान्यता असावी.</p>
+
+    <div style="font-weight: bold; text-decoration: underline;">अंगिकृत जबाबदारी</div>
+    <ol>
+        <li>मी घेतलेल्या/शिफारस केलेल्या रकलेच्या खर्चासंबंधीचा हिशेब काम पूर्ण झाल्यानंतर ताबडतोब अथवा अग्रीम घेतल्यापासून तीन महिन्यांच्या आत देईन/करून घेईन.</li>
+        <li>अग्रीम रकमेतील शिल्लक रक्कम ताबडतोब नगदी विभागाकडे जमा करीन त्यास्तव हिशेब पूर्ततेची वाट पाहत थांबणार नाही.</li>
+        <li><span id="out_con">........</span></li>
+        <li>वरील नमूद केलेल्या बाबींची पूर्तता माझ्याकडून तीन महिन्यात न झाल्यास सदरची रक्कम रु. <b><span id="out_ttl">........</span>/-</b> (प्रलंबित अग्रीम रकमेसह) माझ्या वेतनातून अथवा देय असलेल्या देयकातून वसूल करावी. या संबंधी मला वेगळी लेखी सूचना देण्याची आवश्यकता नाही.</li>
+    </ol>
+
+    <div class="signature-section">
+        <span><b>विभागप्रमुख प्रतिस्वाक्षरी</b></span>
+        <div class="applicant-info">
+            <b>अर्जदाराची स्वाक्षरी</b><br><br>
+            ( <span id="out_name">........</span> )<br>
+            <span id="out_dept">........</span>
+        </div>
+    </div>
+
+    <table class="bank-details" style="clear: both;">
+        <tr><td id="out_bank">बँकेचे नाव</td><td id="out_ifsc">IFSC</td><td id="out_acc">खाते क्रमांक</td></tr>
+    </table>
+</div>
+
+<script>
+    function numberToMarathi(num) {
+        if (num == 0) return 'शून्य';
+        const units = ['', 'एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ'];
+        const tens = ['', 'दहा', 'वीस', 'तीस', 'चाळीस', 'पन्नास', 'साठ', 'सत्तर', 'ऐंशी', 'नव्वद'];
+        const teens = ['दहा', 'अकरा', 'बारा', 'तेरा', 'चौदा', 'पंधरा', 'सोळा', 'सतरा', 'अठरा', 'एकोणीस'];
+
+        function convert(n) {
+            let str = "";
+            if (n >= 100) { str += units[Math.floor(n / 100)] + " शे "; n %= 100; }
+            if (n >= 20) { str += tens[Math.floor(n / 10)] + " " + units[n % 10]; }
+            else if (n >= 10) { str += teens[n - 10]; }
+            else if (n > 0) { str += units[n]; }
+            return str;
+        }
+
+        let res = "";
+        if (num >= 100000) { res += convert(Math.floor(num / 100000)) + " लाख "; num %= 100000; }
+        if (num >= 1000) { res += convert(Math.floor(num / 1000)) + " हजार "; num %= 1000; }
+        res += convert(num);
+        return res.trim() + " रुपये फक्त";
+    }
+
+    function updateAll() {
+        const amt = parseFloat(document.getElementById('in_amt').value) || 0;
+        const pending = parseFloat(document.getElementById('in_pending').value) || 0;
+        const total = amt + pending;
+
+        document.getElementById('in_amt_wrd').value = amt > 0 ? numberToMarathi(amt) : "";
+
+        document.getElementById('out_reason').innerText = document.getElementById('in_reason').value || "........";
+        document.getElementById('out_amt').innerText = amt || "........";
+        document.getElementById('out_amt_wrd').innerText = document.getElementById('in_amt_wrd').value || "........";
+        document.getElementById('out_con').innerText = document.getElementById('in_con').value || "........";
+        document.getElementById('out_name').innerText = document.getElementById('in_name').value || "........";
+        document.getElementById('out_dept').innerText = document.getElementById('in_dept').value || "........";
+        document.getElementById('out_bank').innerText = document.getElementById('in_bank').value || "बँकेचे नाव";
+        document.getElementById('out_ifsc').innerText = document.getElementById('in_ifsc').value || "IFSC";
+        document.getElementById('out_acc').innerText = document.getElementById('in_acc').value || "खाते क्रमांक";
+        document.getElementById('out_ttl').innerText = total || "........";
+    }
+
+    function resetForm() {
+        if(confirm("Are you sure you want to clear the form?")) {
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                if (input.id === 'in_pending') {
+                    input.value = '0';
+                } else if (input.id === 'in_con') {
+                    input.value = 'निरंक';
+                } else {
+                    input.value = '';
+                }
+            });
+            updateAll();
+        }
+    }
+</script>
+</body>
+</html>
